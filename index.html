@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de control | Gestión empresarial</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">G</span><div><b>GESTIÓN</b><small>Panel empresarial</small></div></div>
+    <nav><a class="active" href="#resumen">▦ Resumen</a><a href="#ventas">↗ Ventas</a><a href="#inventario">▤ Inventario</a><a href="#personal">♙ Personal</a></nav>
+    <p class="system"><i></i> Sistema operativo<br><small>Datos demostrativos</small></p>
+  </aside>
+  <main class="main" id="resumen">
+    <header class="header"><div><p class="eyebrow">ADMINISTRACIÓN / INDICADORES</p><h1>Panel de control</h1><p class="muted">Resumen general del desempeño del negocio</p></div><div class="head-right"><span id="today"></span><button id="refresh">↻ Actualizar datos</button></div></header>
+    <section class="filters"><div><label for="period">Periodo</label><select id="period"><option value="month">Este mes</option><option value="quarter">Últimos 3 meses</option><option value="year">Este año</option></select></div><div class="search"><label for="search">Buscar producto o empleado</label><input id="search" type="search" placeholder="Escribe para filtrar…"></div><button id="clear" class="clear">Limpiar búsqueda</button></section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-label">Ventas totales <span class="bubble blue">↗</span></div><strong id="sales">$128,450</strong><small class="up">▲ 12.8% respecto al periodo anterior</small></article>
+      <article class="metric"><div class="metric-label">Productos en inventario <span class="bubble purple">▤</span></div><strong id="stock">1,248</strong><small class="warn">● 3 productos requieren atención</small></article>
+      <article class="metric"><div class="metric-label">Rendimiento del equipo <span class="bubble green">♙</span></div><strong id="team">94%</strong><small class="up">▲ 4.2% respecto al periodo anterior</small></article>
+    </section>
+    <section class="grid">
+      <article class="card chart-card" id="ventas"><div class="card-head"><div><h2>Comportamiento de ventas</h2><p>Ingresos registrados por mes</p></div><span class="tag">MXN</span></div><div class="chart"><canvas id="salesChart" aria-label="Gráfico de ventas por mes"></canvas></div><div class="legend">● Ventas <span>Haz clic en una barra para consultar el detalle.</span></div><p id="detail" class="detail">Selecciona una barra del gráfico para ver su detalle.</p></article>
+      <article class="card" id="inventario"><div class="card-head"><div><h2>Inventario</h2><p>Existencias por producto</p></div><span class="tag">Unidades</span></div><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Existencias</th><th>Estado</th></tr></thead><tbody id="inventory">
+      <tr data-search="laptop empresarial"><td>Laptop empresarial</td><td>32</td><td><span class="pill good">Disponible</span></td></tr>
+      <tr data-search="monitor led"><td>Monitor LED</td><td>18</td><td><span class="pill good">Disponible</span></td></tr>
+      <tr data-search="teclado inalámbrico"><td>Teclado inalámbrico</td><td>6</td><td><span class="pill low">Stock bajo</span></td></tr>
+      <tr data-search="mouse óptico"><td>Mouse óptico</td><td>45</td><td><span class="pill good">Disponible</span></td></tr>
+      <tr data-search="audífonos bluetooth"><td>Audífonos Bluetooth</td><td>4</td><td><span class="pill low">Stock bajo</span></td></tr>
+      </tbody></table></div><p class="note">Los productos con menos de 10 unidades se identifican como stock bajo.</p></article>
+      <article class="card" id="personal"><div class="card-head"><div><h2>Rendimiento de empleados</h2><p>Avance de objetivos del periodo</p></div><span class="tag">Porcentaje</span></div><div id="employees" class="employees">
+      <div class="employee" data-search="ana torres"><span class="avatar">AT</span><span class="person"><b>Ana Torres</b><small>Ventas</small></span><span class="bar"><i style="width:98%"></i></span><b>98%</b></div>
+      <div class="employee" data-search="luis méndez"><span class="avatar purple">LM</span><span class="person"><b>Luis Méndez</b><small>Atención al cliente</small></span><span class="bar"><i style="width:93%"></i></span><b>93%</b></div>
+      <div class="employee" data-search="maría cruz"><span class="avatar pink">MC</span><span class="person"><b>María Cruz</b><small>Inventario</small></span><span class="bar"><i style="width:91%"></i></span><b>91%</b></div>
+      <div class="employee" data-search="jorge ramírez"><span class="avatar gold">JR</span><span class="person"><b>Jorge Ramírez</b><small>Ventas</small></span><span class="bar"><i style="width:88%"></i></span><b>88%</b></div>
+      </div></article>
+    </section>
+    <section class="card tips"><button id="tipsButton" aria-expanded="false">Recomendaciones de gestión <span>＋</span></button><div id="tips"><ul><li>Revisar los productos con existencias inferiores a diez unidades.</li><li>Dar seguimiento a las metas del equipo de ventas.</li><li>Comparar los ingresos mensuales para identificar tendencias.</li></ul></div></section>
+    <footer>Panel demostrativo para fines académicos. Los datos son simulados.</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body></html>

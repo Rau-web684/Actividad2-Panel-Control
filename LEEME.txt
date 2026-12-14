@@ -1,0 +1,25 @@
+PANEL DE CONTROL EMPRESARIAL – ACTIVIDAD 2.1
+
+Archivos:
+- index.html: estructura de la página.
+- styles.css: estilos y diseño responsivo.
+- script.js: interacciones, filtros, eventos y gráfico.
+- DOCUMENTACION_PASOS.txt: guía breve.
+
+Cómo abrir:
+1. Descomprime el ZIP.
+2. Abre la carpeta Panel_Control_Empresarial.
+3. Da doble clic en index.html.
+4. Se recomienda conexión a internet para cargar jQuery desde su CDN.
+
+Funciones:
+- Indicadores simulados de ventas, inventario y rendimiento.
+- Selector de periodo.
+- Búsqueda dinámica con evento keyup.
+- Escape para limpiar la búsqueda (keydown).
+- Clic en el gráfico para mostrar el detalle de ventas.
+- Hover sobre filas y gráfico.
+- fadeIn al cargar/actualizar y slideToggle para recomendaciones.
+- Diseño adaptable a pantallas pequeñas.
+
+Nota: los datos son simulados con fines académicos. El gráfico se dibuja con Canvas y la interacción utiliza jQuery.
